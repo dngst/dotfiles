@@ -24,6 +24,7 @@ alias del='rm -rf'
 alias ext='tar -xf'
 alias ..='cd ..'
 alias bk='cd -'
+alias bat='batcat'
 
 # git
 alias gcl='git clone'

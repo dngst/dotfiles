@@ -42,7 +42,15 @@ cd vim/src && ./configure --with-x --disable-gui && make && sudo make install
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
     https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
-sudo apt-fast install xclip ack-grep gvfs-backends redshift redshift-gtk vlc gnome-disk-utility ffmpeg -y
+# Install Starship
+curl -sS https://starship.rs/install.sh | sh -s -- -y
+echo 'eval "$(starship init bash)"' >> ~/.bashrc
+
+# Install zoxide
+curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
+echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
+
+sudo apt-fast install xclip ack-grep gvfs-backends redshift redshift-gtk vlc gnome-disk-utility ffmpeg evince bat -y
 
 # Set Vim as default editor
 echo "export EDITOR='/usr/local/bin/vim'" >> ~/.bashrc
