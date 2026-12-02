@@ -16,7 +16,7 @@ echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
 
 # Install PostgreSQL
 sudo apt-fast install -y postgresql postgresql-common libpq-dev
-sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
+sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
 
 # Install noti
 curl -L $(curl -s https://api.github.com/repos/variadico/noti/releases/latest | awk '/browser_download_url/ { print $2 }' | grep 'linux-amd64' | sed 's/"//g') | tar -xz
@@ -69,7 +69,7 @@ sudo -u postgres createdb $USER
 
 sudo apt update
 sudo apt-fast upgrade -y
-sudo apt autoremove
+sudo apt autoremove -y
 
 ssh-keygen -t ed25519 -C "dngst@protonmail.com"
 eval "$(ssh-agent -s)"
